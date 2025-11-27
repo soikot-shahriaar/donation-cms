@@ -1,0 +1,26 @@
+# Simple .htaccess for Donation CMS - Local Development
+
+# Enable URL Rewriting
+RewriteEngine On
+
+# Basic security - hide sensitive files
+<Files ~ "^\.">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files ~ "\.sql$">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Allow access to all other files
+Order allow,deny
+Allow from all
+
+# Disable directory browsing
+Options -Indexes
+
+# Basic error handling
+ErrorDocument 404 /index.php
+
